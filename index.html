@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurukul - Prompt Engineering</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f4f9; }
+  header { display: flex; justify-content: space-between; align-items: center; background: #333; color: white; padding: 10px 20px; border-radius: 5px; }
+  button { cursor: pointer; padding: 8px 12px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 4px; }
+  button:hover { background: #0056b3; }
+  .container { display: flex; gap: 20px; margin-top: 20px; }
+  .box { background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); flex: 1; }
+  textarea { width: 100%; height: 80px; margin-bottom: 10px; }
+  .modal { display: none; margin-top: 10px; padding: 10px; background: #eee; border-radius: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Gurukul</h2>
+  <div>
+    <button onclick="toggle('login')">Security / Login</button>
+    <button onclick="toggle('settings')">Settings</button>
+    <button>Logout</button>
+  </div>
+</header>
+
+<div id="login" class="modal">
+  <h3>Login & Verification</h3>
+  <input type="email" placeholder="Email">
+  <input type="text" placeholder="Phone Number">
+  <button>Login via Social Media</button>
+  <button>Verify & Login</button>
+</div>
+
+<div id="settings" class="modal">
+  <h3>Settings</h3>
+  <input type="text" placeholder="Enter API Key">
+  <button>Save / Change API Key</button>
+  <button>Notifications</button>
+  <button>Manage Subscription</button>
+  <button>Help</button>
+</div>
+
+<div class="container">
+  <div class="box">
+    <h3>Generate Prompt</h3>
+    <textarea id="ideaInput" placeholder="Enter a 1 to 3 line idea..."></textarea>
+    <button onclick="generatePrompt()">Create Advanced Prompt</button>
+    <p><strong>Result:</strong></p>
+    <div id="output" style="min-height: 50px; background:#fafafa; padding:10px; border:1px solid #ccc;"></div>
+  </div>
+
+  <div class="box" style="flex: 0.5;">
+    <h3>Plans & Pricing</h3>
+    <ul>
+      <li><strong>Free:</strong> Basic prompt generation.</li>
+      <li><strong>Pro ($10/mo):</strong> Advanced coding prompts, API access.</li>
+      <li><strong>Ultra ($25/mo):</strong> Unlimited generation, priority support.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function generatePrompt() {
+    const idea = document.getElementById('ideaInput').value;
+    if(!idea) return alert("Please enter an idea!");
+    document.getElementById('output').innerText = "Processing idea: '" + idea + "'...\n\n[Advanced System Prompt Will Appear Here]";
+  }
+</script>
+
+</body>
+</html>
